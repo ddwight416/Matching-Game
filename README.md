@@ -12,7 +12,7 @@ Point values live in `components/cards.js`.
 
 ## Running locally
 
-This project uses Next.js 10, which needs Node.js 16 or earlier (it does not start on Node 17+).
+This project uses Next.js 14 and needs Node.js 18.17 or newer.
 
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
