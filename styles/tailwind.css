@@ -1,3 +1,53 @@
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
+
+/* ------------------------------------------------------------------
+   Card flip animation
+   Tailwind 2 has no 3D-transform utilities, so the flip is plain CSS.
+   Each card has two faces stacked on top of each other; rotating the
+   inner wrapper 180deg hides the back and reveals the front.
+   ------------------------------------------------------------------ */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* The front (character image) starts turned away from the player. */
+.card-front {
+  transform: rotateY(180deg);
+}
+
+/* ------------------------------------------------------------------
+   Shared buttons, so every screen uses the same look.
+   primary   = teal (blue-green) button with dark blue text
+   secondary = white button with dark blue text
+   ------------------------------------------------------------------ */
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg font-bold text-xl bg-teal-400 text-blue-900 shadow-md transition-colors;
+  }
+  .btn-primary:hover {
+    @apply bg-teal-300;
+  }
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg font-bold text-xl bg-white text-blue-900 shadow-md transition-colors;
+  }
+  .btn-secondary:hover {
+    @apply bg-blue-100;
+  }
+}

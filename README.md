@@ -1,3 +1,19 @@
+# Final Fantasy Matching Game
+
+A memory card game built with Next.js and Tailwind CSS.
+
+## How to play
+
+- Final Fantasy cards: flip two at a time. A matching pair stays face up (+150). A mismatch flips back over.
+- Kingdom Hearts cards: every flip costs 200 and the card stays face up. Matching two of them costs another 300.
+- Score 400 or more to pass. The best score is kept for the browser session, and the deck is shuffled every game.
+
+Point values live in `components/cards.js`.
+
+## Running locally
+
+This project uses Next.js 10, which needs Node.js 16 or earlier (it does not start on Node 17+).
+
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started
@@ -32,4 +48,3 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/import?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-# Matching-Game
