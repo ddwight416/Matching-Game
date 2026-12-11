@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import {
   createDeck,
   MATCH_POINTS,
-  BAD_FLIP_PENALTY,
   BAD_MATCH_PENALTY,
   PASSING_GRADE,
   MISMATCH_DELAY,
@@ -14,8 +13,10 @@ import {
 // Rules:
 //  - Good (Final Fantasy) cards: flip two. If they match they stay face up and
 //    earn points. If they don't match, both flip back over after a short delay.
-//  - Bad (Kingdom Hearts) cards: every flip costs points and the card stays
-//    face up, so it can later be matched with its twin (which costs even more).
+//  - Bad (Kingdom Hearts) cards: flipping one is free and it stays face up.
+//    Matching it with its twin loses as many points as a good match earns,
+//    and then both flip back over (back into play, so they can be matched
+//    again for another loss).
 //  - Good and bad cards are tracked independently: flipping a bad card never
 //    cancels or completes a pending good card, and vice versa.
 //
@@ -28,7 +29,7 @@ const Matching = ({ highScore, onGameOver }) => {
   const [score, setScore] = useState(0)
   // id of a face-up good card still waiting for its partner (or null)
   const [pendingGood, setPendingGood] = useState(null)
-  // true while two mismatched good cards are shown, to block extra clicks
+  // true while a pair is shown before flipping back, to block extra clicks
   const [locked, setLocked] = useState(false)
 
   // Keep a handle on the flip-back timer so it can be cleared on unmount.
@@ -43,21 +44,30 @@ const Matching = ({ highScore, onGameOver }) => {
   const update = (deck, ids, changes) =>
     deck.map((c) => (ids.includes(c.id) ? { ...c, ...changes } : c))
 
-  const handleBadCard = (card) => {
-    let next = update(cards, [card.id], { faceUp: true })
-    let delta = -BAD_FLIP_PENALTY
+  // Shows two cards briefly, then turns them back face down.
+  // Used for mismatched good pairs and for matched bad pairs.
+  const flipBackLater = (ids) => {
+    setLocked(true)
+    timerRef.current = setTimeout(() => {
+      setCards((deck) => update(deck, ids, { faceUp: false }))
+      setLocked(false)
+    }, MISMATCH_DELAY)
+  }
 
-    // Look for an already flipped, unmatched twin of this bad card.
-    const twin = next.find(
-      (c) => c.isBad && c.faceUp && !c.matched && c.id !== card.id && c.image === card.image
+  const handleBadCard = (card) => {
+    // Flipping a bad card is free; it stays face up until its twin is found.
+    setCards(update(cards, [card.id], { faceUp: true }))
+
+    // Look for an already flipped twin of this bad card.
+    const twin = cards.find(
+      (c) => c.isBad && c.faceUp && c.id !== card.id && c.image === card.image
     )
     if (twin) {
-      next = update(next, [card.id, twin.id], { matched: true })
-      delta -= BAD_MATCH_PENALTY
+      // Matching two bad cards loses the value of a match, then both
+      // cards flip back over.
+      setScore((s) => s - BAD_MATCH_PENALTY)
+      flipBackLater([card.id, twin.id])
     }
-
-    setCards(next)
-    setScore((s) => s + delta)
   }
 
   const handleGoodCard = (card) => {
@@ -80,16 +90,12 @@ const Matching = ({ highScore, onGameOver }) => {
     } else {
       // No match: show both briefly, then turn them back over.
       setCards(flipped)
-      setLocked(true)
-      timerRef.current = setTimeout(() => {
-        setCards((deck) => update(deck, [first.id, card.id], { faceUp: false }))
-        setLocked(false)
-      }, MISMATCH_DELAY)
+      flipBackLater([first.id, card.id])
     }
   }
 
   const handleClick = (card) => {
-    // Ignore clicks while a mismatch is showing, or on cards already face up.
+    // Ignore clicks while a pair is about to flip back, or on face-up cards.
     if (locked || card.faceUp) return
     if (card.isBad) handleBadCard(card)
     else handleGoodCard(card)
@@ -155,12 +161,12 @@ const Matching = ({ highScore, onGameOver }) => {
                 className="card-face w-full h-full object-contain bg-white rounded-lg border-4 border-white shadow-md hover:border-teal-300"
               />
               {/* Front of the card (the character). Matched good cards get a
-                  teal border, matched bad cards a dark blue one. */}
+                  teal border. */}
               <img
                 src={card.image}
                 alt="Card face"
                 className={`card-face card-front w-full h-full object-contain bg-white rounded-lg border-4 shadow-md ${
-                  card.matched ? (card.isBad ? 'border-blue-900' : 'border-teal-400') : 'border-white'
+                  card.matched ? 'border-teal-400' : 'border-white'
                 }`}
               />
             </div>
