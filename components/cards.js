@@ -2,11 +2,13 @@
 
 // Points awarded / taken away. Kept in one place so balancing is easy.
 export const MATCH_POINTS = 150 // two matching Final Fantasy cards
-export const BAD_FLIP_PENALTY = 200 // flipping any Kingdom Hearts card
-export const BAD_MATCH_PENALTY = 300 // extra loss for matching two Kingdom Hearts cards
+// Matching two Kingdom Hearts cards costs exactly what a good match earns.
+// Flipping a single Kingdom Hearts card costs nothing.
+export const BAD_MATCH_PENALTY = MATCH_POINTS
 export const PASSING_GRADE = 400 // minimum score needed to pass
 
-// How long two mismatched good cards stay visible before flipping back (ms).
+// How long a mismatched good pair, or a matched bad pair, stays visible
+// before flipping back over (ms).
 export const MISMATCH_DELAY = 1000
 
 // Final Fantasy characters: each one appears twice in the deck.
@@ -18,7 +20,7 @@ const GOOD_IMAGES = [
   '/Images/Jecht.jpg',
 ]
 
-// Kingdom Hearts imposters: also appear twice each, but cost points.
+// Kingdom Hearts imposters: also appear twice each, but matching them costs points.
 const BAD_IMAGES = ['/Images/bad2.jpg', '/Images/bad3.jpg', '/Images/bad4.jpg']
 
 // Fisher-Yates shuffle: returns a new array in a uniformly random order.

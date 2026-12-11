@@ -5,7 +5,7 @@ A memory card game built with Next.js and Tailwind CSS.
 ## How to play
 
 - Final Fantasy cards: flip two at a time. A matching pair stays face up (+150). A mismatch flips back over.
-- Kingdom Hearts cards: every flip costs 200 and the card stays face up. Matching two of them costs another 300.
+- Kingdom Hearts cards: flipping one is free and it stays face up. Matching two of them costs 150, and then both flip back over.
 - Score 400 or more to pass. The best score is kept for the browser session, and the deck is shuffled every game.
 
 Point values live in `components/cards.js`.

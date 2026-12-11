@@ -1,4 +1,4 @@
-import { MATCH_POINTS, BAD_FLIP_PENALTY, BAD_MATCH_PENALTY, PASSING_GRADE } from './cards.js'
+import { MATCH_POINTS, BAD_MATCH_PENALTY, PASSING_GRADE } from './cards.js'
 
 // Instructions screen. Point values come from cards.js so the text always
 // matches the real rules.
@@ -18,8 +18,8 @@ const Instructions = ({ onBack, onStart }) => {
           {MATCH_POINTS} points. If they don&apos;t match, they flip back over.
         </li>
         <li className="font-bold text-blue-200">
-          Kingdom Hearts cards: each one you flip costs {BAD_FLIP_PENALTY} points and stays face
-          up. Matching two of them costs an extra {BAD_MATCH_PENALTY}.
+          Kingdom Hearts cards: flipping one is free and it stays face up. But matching two of
+          them costs {BAD_MATCH_PENALTY} points, and then they flip back over.
         </li>
         <li>Final Fantasy and Kingdom Hearts cards are tracked separately.</li>
         <li className="font-bold">Score {PASSING_GRADE} or more to pass. Any lower and you fail.</li>

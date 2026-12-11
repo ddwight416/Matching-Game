@@ -16,8 +16,8 @@ const Introduction = ({ onContinue }) => {
         hero&apos;s twin to raise your grade.
       </p>
       <p className="text-lg sm:text-2xl leading-relaxed mb-10 text-teal-200">
-        But beware: a few Kingdom Hearts imposters have slipped into the deck. Every one you
-        uncover will cost you.
+        But beware: a few Kingdom Hearts imposters have slipped into the deck. Match two of them
+        and it will cost you.
       </p>
 
       <button className="btn-primary" onClick={onContinue}>
